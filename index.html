@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Study Cards</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Study Cards</h1>
+      <p>一个在浏览器里使用的学习卡片。卡片会保存在本机，不会上传。</p>
+    </header>
+
+    <section class="card-stage" aria-live="polite">
+      <button id="card" class="flashcard" type="button" aria-label="翻转卡片">
+        <span id="card-side">正面</span>
+        <strong id="card-text">还没有卡片</strong>
+      </button>
+      <div class="row">
+        <button id="prev" type="button">上一张</button>
+        <button id="flip" type="button">翻转</button>
+        <button id="next" type="button">下一张</button>
+      </div>
+      <div class="row">
+        <button id="known" type="button">已掌握</button>
+        <button id="learning" type="button">还在学</button>
+      </div>
+      <p id="status"></p>
+    </section>
+
+    <section>
+      <h2>添加卡片</h2>
+      <form id="add-form">
+        <label>正面 <input id="front" name="front" required maxlength="200" /></label>
+        <label>背面 <input id="back" name="back" required maxlength="400" /></label>
+        <button type="submit">添加</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>全部卡片</h2>
+      <ul id="list"></ul>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
